@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CODEPULSE AI
 > Multi-Language AI-Powered Code Quality, Security & Complexity Analyzer
 
@@ -22,3 +23,7 @@ Visit http://localhost:5000 in your browser.
 ```bash
 pytest tests/ -v
 ```
+=======
+# codepulse-ai
+AI powered code analysis and intelligence platform
+>>>>>>> dfd87aaf8c4a5c6d768bfaa23de26b3aeabbe17e
