@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en" data-font-scale="md">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePulse: Multi-Language Code Quality, Execution &amp; Repository Intelligence</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <!-- Modern Typography: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css?v={{ asset_v }}">
+</head>
+<body class="app-body">
+    <!-- Subtle Ambient Background Grid -->
+    <div class="ambient-grid"></div>
+
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <header class="navbar">
+            <div class="nav-brand" style="cursor:pointer;" onclick="app.navigatePlatform('single')">
+                <div class="brand-symbol">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                </div>
+                <span class="brand-name">CodePulse</span>
+            </div>
+
+            <!-- Main Platform Navigation -->
+            <nav class="platform-nav" id="platform-nav">
+                <button class="p-nav-link active" id="pnav-single" onclick="app.navigatePlatform('single')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    Analyze Code
+                </button>
+                <button class="p-nav-link" id="pnav-dashboard" onclick="app.navigatePlatform('dashboard')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    Dashboard
+                </button>
+                <button class="p-nav-link" id="pnav-projects" onclick="app.navigatePlatform('projects')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    Projects &amp; Repos
+                </button>
+                <button class="p-nav-link" id="pnav-profile" onclick="app.navigatePlatform('profile')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    Profile &amp; OAuth
+                </button>
+            </nav>
+
+            <div class="nav-meta">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-label">Engine Ready</span>
+                </div>
+
+                <!-- Standard Font Size A -->
+                <div class="font-size-adjuster" title="Typography Scale: Size A (Standard 18px)">
+                    <span class="adjuster-label">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5h16v14"></path><path d="M12 5v14"></path></svg>
+                        Size:
+                    </span>
+                    <div class="font-size-toggle-group">
+                        <button class="btn-font-toggle active" data-scale="md" onclick="app.setFontScale('md')" title="Standard Readable Typography (Size A)">A</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic User Auth Control -->
+                <div id="nav-auth-area" class="nav-auth-area">
+                    <button class="btn-nav-login" id="btn-nav-login" onclick="app.navigatePlatform('auth')">
+                        Sign In
+                    </button>
+                    <div class="nav-user-chip hidden" id="nav-user-chip">
+                        <img id="nav-user-avatar" src="/static/avatar-default.svg" alt="Avatar" class="nav-avatar-img" onclick="app.navigatePlatform('profile')">
+                        <span id="nav-user-name" class="nav-user-name" onclick="app.navigatePlatform('profile')">Developer</span>
+                        <button class="btn-nav-logout" onclick="app.logoutUser()" title="Logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-header" id="single-hero-header">
+            <div class="hero-tech-badge">AST Analysis &bull; Isolated Runtime Sandbox &bull; Cross-File Graphs &bull; Git Commit Audits</div>
+            <h1 class="hero-title">Multi-Language Code Quality, Execution &amp; Repository Intelligence</h1>
+            <p class="hero-subtitle">
+                Inspect isolated snippets or import complete repositories across Python, Java, C, C++, JavaScript, and SQL with deterministic static analysis, sandboxed execution verification, circular dependency detection, and commit tracking.
+            </p>
+        </section>
+
+        <!-- Workspace Quick Mode Navigation -->
+        <nav class="workspace-nav-bar" id="workspace-nav">
+            <button class="w-nav-tab active" id="wnav-editor" onclick="app.showWorkspaceTab('editor')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                Code Editor &amp; Runner
+            </button>
+            <button class="w-nav-tab" id="wnav-report" onclick="app.showWorkspaceTab('report')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                AI Audit Report
+            </button>
+            <button class="w-nav-tab hidden" id="wnav-fix" onclick="app.showWorkspaceTab('fix')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                AI Fix &amp; Verification
+            </button>
+            <button class="w-nav-tab hidden" id="wnav-comp" onclick="app.showWorkspaceTab('comp')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                Before vs After Comparison
+            </button>
+        </nav>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace" id="single-main-workspace">
+            <!-- Code Input Panel -->
+            <div class="card editor-card" id="input-card">
+                <!-- Version Banner when fix applied -->
+                <div class="editor-version-banner hidden" id="editor-version-banner">
+                    <div class="banner-left">
+                        <span class="badge-v2">v2 (AI Fixed)</span>
+                        <span class="banner-text">Candidate AI fix has been applied to this editor.</span>
+                    </div>
+                    <div class="banner-actions">
+                        <button class="btn-banner-primary" onclick="app.reanalyzeAppliedCode()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"></path><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                            Re-Analyze &amp; Compare
+                        </button>
+                        <button class="btn-banner-sec" onclick="app.executeCode()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            Run Code
+                        </button>
+                        <button class="btn-banner-revert" onclick="app.revertToOriginal()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"></path><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg> Revert to v1
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-toolbar">
+                    <div class="segment-tabs">
+                        <button class="tab-item active" id="tab-paste" onclick="app.switchTab('paste')">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            Paste Code
+                        </button>
+                        <button class="tab-item" id="tab-upload" onclick="app.switchTab('upload')">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            Upload File
+                        </button>
+                    </div>
+
+                    <div class="toolbar-controls">
+                        <!-- Quick Sample Loader -->
+                        <div class="select-container">
+                            <select id="sample-select" onchange="app.loadSample(this.value)">
+                                <option value="" disabled selected>Load Demonstration Code</option>
+                                <option value="python">Python (Syntax Error &amp; ZeroDivision)</option>
+                                <option value="sql">SQL / PostgreSQL (Dynamic SQL &amp; DDL)</option>
+                                <option value="react">React.js (XSS &amp; Dangerous HTML)</option>
+                                <option value="node_mongo">Node.js + MongoDB (NoSQL Injection)</option>
+                                <option value="django_flask">Django &amp; Flask (SSTI &amp; Raw SQL)</option>
+                                <option value="javascript">JavaScript (Eval &amp; Scope)</option>
+                                <option value="java">Java (Exceptions &amp; PMD)</option>
+                                <option value="c">C (Buffer Overflows &amp; Leaks)</option>
+                                <option value="cpp">C++ (Pointers &amp; Casting)</option>
+                            </select>
+                        </div>
+
+                        <!-- Language Selector -->
+                        <div class="select-container">
+                            <select id="language-select" onchange="app.onLanguageChange(this.value)">
+                                <option value="auto">Auto Detect Language</option>
+                                <option value="python">Python (Django / Flask / FastAPI)</option>
+                                <option value="javascript">JavaScript (React / Node / Mongo)</option>
+                                <option value="sql">SQL (PostgreSQL / MySQL / SQLite)</option>
+                                <option value="java">Java (Spring / Enterprise)</option>
+                                <option value="c">C (Systems / Memory)</option>
+                                <option value="cpp">C++ (Modern RAII)</option>
+                            </select>
+                        </div>
+
+                        <!-- Editor Font Size Selector -->
+                        <div class="select-container" title="Code Editor Font Size">
+                            <select id="editor-font-size-select" onchange="app.setEditorFontSize(this.value)">
+                                <option value="14">Editor: 14px (Compact)</option>
+                                <option value="15">Editor: 15px (Standard)</option>
+                                <option value="16" selected>Editor: 16px (Readable Default)</option>
+                                <option value="18">Editor: 18px (Comfortable)</option>
+                                <option value="20">Editor: 20px (Large)</option>
+                                <option value="22">Editor: 22px (Extra Large)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paste Workspace -->
+                <div class="code-workspace" id="paste-area">
+                    <div class="workspace-header">
+                        <div class="header-file-tags">
+                            <span class="filename-badge" id="current-filename-tag">snippet.py</span>
+                            <span class="detected-lang-pill" id="live-lang-tag">Detecting...</span>
+                            <span class="version-tag hidden" id="code-version-tag">v1 (Original)</span>
+                        </div>
+                        <div class="meta-counter">
+                            <span id="char-count">0 characters</span> &bull; <span id="line-count">1 line</span>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="line-gutter" id="line-numbers">1</div>
+                        <textarea id="code-input" class="editor-textarea" placeholder="// Type or paste source code here, or choose a demonstration snippet above..." spellcheck="false"></textarea>
+                    </div>
+                </div>
+
+                <!-- Upload Dropzone -->
+                <div class="upload-container hidden" id="upload-area">
+                    <div class="dropzone-box">
+                        <div class="dropzone-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        </div>
+                        <h3 class="dropzone-title">Upload a source file to analyze</h3>
+                        <p class="dropzone-hint">Supports .py, .js, .jsx, .ts, .tsx, .sql, .pgsql, .java, .c, .cpp (Max 1MB)</p>
+                        <label class="btn-select-file">
+                            <span>Browse File</span>
+                            <input type="file" id="file-upload-input" style="display: none;" onchange="app.handleFileUpload(event)">
+                        </label>
+                        <div id="upload-status" class="upload-status-msg"></div>
+                    </div>
+                </div>
+
+                <!-- Card Footer Actions: 3 Primary Actions -->
+                <div class="card-action-bar">
+                    <div class="ai-checkbox-group">
+                        <label class="clean-switch">
+                            <input type="checkbox" id="ai-toggle" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                        <span class="switch-text">Enable AI Explanations &amp; Fixes</span>
+                    </div>
+
+                    <div class="action-buttons-group">
+                        <button class="btn-secondary-action" id="btn-run-code" onclick="app.executeCode()">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            Run Code
+                        </button>
+                        <button class="btn-secondary-action" id="btn-analyze-only" onclick="app.startAnalysis(false)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            Analyze
+                        </button>
+                        <button class="btn-analyze" id="btn-analyze" onclick="app.startAnalysis(true)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            Analyze + Run
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Execution Output Terminal Card -->
+            <div class="card execution-card hidden" id="execution-card">
+                <div class="execution-header">
+                    <div class="exec-title-group">
+                        <div class="terminal-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <span class="exec-heading">Execution Terminal Output</span>
+                    </div>
+                    <div class="exec-badges-group">
+                        <span class="status-badge" id="exec-status-badge">SUCCESS</span>
+                        <span class="meta-pill" id="exec-time-badge">0.02s</span>
+                        <span class="meta-pill" id="exec-code-badge">Exit: 0</span>
+                    </div>
+                </div>
+
+                <div class="execution-body">
+                    <!-- Standard Output Block -->
+                    <div class="terminal-block">
+                        <div class="terminal-block-label">STDOUT:</div>
+                        <pre class="terminal-pre" id="exec-stdout-content"><code>// Output will appear here...</code></pre>
+                    </div>
+
+                    <!-- Standard Error / Traceback Block -->
+                    <div class="terminal-block hidden" id="exec-stderr-block">
+                        <div class="terminal-block-label error-label">STDERR / TRACEBACK:</div>
+                        <pre class="terminal-pre error-pre" id="exec-stderr-content"><code></code></pre>
+                    </div>
+
+                    <!-- Compilation Output Block -->
+                    <div class="terminal-block hidden" id="exec-compile-block">
+                        <div class="terminal-block-label warning-label">COMPILATION DIAGNOSTIC:</div>
+                        <pre class="terminal-pre warning-pre" id="exec-compile-content"><code></code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Progression State -->
+            <div class="card loading-card hidden" id="loading-card">
+                <div class="loading-spinner-ring"></div>
+                <h3 class="loading-heading">Running Engineering Pipeline</h3>
+                <p class="loading-subheading" id="loading-step-text">Initializing Abstract Syntax Tree parser...</p>
+                
+                <div class="progress-steps-list">
+                    <div class="step-row" id="step-1">
+                        <span class="step-check"></span>
+                        <span class="step-desc">1. Language Identification &amp; Syntax Validation</span>
+                    </div>
+                    <div class="step-row" id="step-2">
+                        <span class="step-check"></span>
+                        <span class="step-desc">2. Multi-Engine Static Analysis &amp; Heuristics</span>
+                    </div>
+                    <div class="step-row" id="step-3">
+                        <span class="step-check"></span>
+                        <span class="step-desc">3. Sandboxed Compilation &amp; Dynamic Execution</span>
+                    </div>
+                    <div class="step-row" id="step-4">
+                        <span class="step-check"></span>
+                        <span class="step-desc">4. Complexity Metrics &amp; Quality Scoring</span>
+                    </div>
+                    <div class="step-row" id="step-5">
+                        <span class="step-check"></span>
+                        <span class="step-desc">5. Machine Learning &amp; AI Recommendation Engine</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-layout hidden" id="results-container">
+                <!-- Top Summary Metrics Grid -->
+                <div class="metrics-row">
+                    <!-- Quality Score Card -->
+                    <div class="card score-panel">
+                        <div class="panel-tag">CODE QUALITY SCORE</div>
+                        <div class="score-donut-box">
+                            <svg class="donut-svg" viewBox="0 0 120 120">
+                                <circle class="donut-bg" cx="60" cy="60" r="48"></circle>
+                                <circle class="donut-val" id="score-circle-bar" cx="60" cy="60" r="48"></circle>
+                            </svg>
+                            <div class="donut-content">
+                                <div class="score-digit" id="score-val">0</div>
+                                <div class="score-base">/ 100</div>
+                            </div>
+                        </div>
+                        <div class="grade-pill" id="grade-pill">GRADE A</div>
+                        <div class="verdict-summary" id="verdict-text">Clean Code Quality</div>
+                    </div>
+
+                    <!-- Telemetry Stats -->
+                    <div class="card telemetry-panel">
+                        <div class="panel-tag">PROJECT METRICS</div>
+                        <div class="telemetry-grid-4">
+                            <div class="stat-unit">
+                                <span class="stat-unit-label">Lines of Code</span>
+                                <span class="stat-unit-val" id="stat-loc">0</span>
+                            </div>
+                            <div class="stat-unit">
+                                <span class="stat-unit-label">Cyclomatic Complexity</span>
+                                <span class="stat-unit-val" id="stat-cc">1.0</span>
+                            </div>
+                            <div class="stat-unit">
+                                <span class="stat-unit-label">Maintainability Index</span>
+                                <span class="stat-unit-val" id="stat-mi">85.0</span>
+                            </div>
+                            <div class="stat-unit">
+                                <span class="stat-unit-label">Total Findings</span>
+                                <span class="stat-unit-val stat-val-findings" id="stat-total-issues">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Severity Distribution -->
+                    <div class="card distribution-panel">
+                        <div class="panel-tag">SEVERITY BREAKDOWN</div>
+                        <div class="distribution-list">
+                            <div class="dist-row">
+                                <span class="dist-name name-critical">Critical</span>
+                                <div class="dist-track"><div class="dist-fill fill-critical" id="bar-critical" style="width: 0%;"></div></div>
+                                <span class="dist-count" id="count-critical">0</span>
+                            </div>
+                            <div class="dist-row">
+                                <span class="dist-name name-high">High</span>
+                                <div class="dist-track"><div class="dist-fill fill-high" id="bar-high" style="width: 0%;"></div></div>
+                                <span class="dist-count" id="count-high">0</span>
+                            </div>
+                            <div class="dist-row">
+                                <span class="dist-name name-medium">Medium</span>
+                                <div class="dist-track"><div class="dist-fill fill-medium" id="bar-medium" style="width: 0%;"></div></div>
+                                <span class="dist-count" id="count-medium">0</span>
+                            </div>
+                            <div class="dist-row">
+                                <span class="dist-name name-low">Low</span>
+                                <div class="dist-track"><div class="dist-fill fill-low" id="bar-low" style="width: 0%;"></div></div>
+                                <span class="dist-count" id="count-low">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Machine Learning Classifier Telemetry Card -->
+                <div class="card ml-card" id="ml-prediction-panel">
+                    <div class="card-meta-header">
+                        <div class="header-left">
+                            <span class="badge-blue">ML Model Classification</span>
+                            <span class="model-algorithm" id="ml-model-badge">Random Forest Classifier (CWE Trained)</span>
+                        </div>
+                        <div class="header-right">
+                            <span class="risk-metric-label">Vulnerability Risk Score:</span>
+                            <span class="risk-metric-val" id="ml-risk-pct">0%</span>
+                        </div>
+                    </div>
+                    <div class="ml-body">
+                        <div class="ml-profile-box">
+                            <span class="profile-label">Predicted Code Pattern:</span>
+                            <span class="profile-value" id="ml-predicted-label">CLEAN_CODE</span>
+                        </div>
+                        <div class="risk-bar-container">
+                            <div class="risk-bar-fill" id="ml-risk-bar" style="width: 10%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Architecture & Purpose Card -->
+                <div class="card purpose-card" id="code-purpose-panel">
+                    <div class="purpose-header">
+                        <div class="purpose-title-wrap">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                            <div>
+                                <h4 class="purpose-heading" id="code-purpose-title">Code Purpose &amp; Domain Architecture</h4>
+                                <div class="purpose-sub" id="code-domain-runtime">Domain: Software Architecture &bull; Target Runtime: Standard Environment</div>
+                            </div>
+                        </div>
+                        <div class="purpose-badges">
+                            <span class="badge-lang-tag" id="code-detected-lang-badge">PYTHON</span>
+                            <span class="engine-badge">Inferred Intent</span>
+                        </div>
+                    </div>
+                    <p class="purpose-desc-text" id="code-purpose-desc">
+                        Analyzing module intent, structural components, and runtime domain...
+                    </p>
+                    <div class="capabilities-row" id="code-capabilities-box">
+                        <span class="capabilities-label">Identified Capabilities:</span>
+                        <div class="capabilities-tags" id="code-capabilities-list">
+                            <span class="cap-tag">Algorithm Execution</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actionable Remediation & Refactoring Roadmap Card -->
+                <div class="card roadmap-card" id="refactoring-roadmap-panel">
+                    <div class="roadmap-header">
+                        <div class="roadmap-title-wrap">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            <div>
+                                <h4 class="roadmap-heading">Actionable Remediation &amp; Refactoring Roadmap</h4>
+                                <div class="roadmap-sub" id="roadmap-diagnostic-sub">Diagnostic: Code health review &amp; step-by-step guidance</div>
+                            </div>
+                        </div>
+                        <div class="roadmap-pills">
+                            <span class="urgency-pill" id="roadmap-urgency-badge">MODERATE</span>
+                            <span class="score-recovery-pill" id="roadmap-score-gain">Target: 100/100</span>
+                        </div>
+                    </div>
+                    
+                    <div class="roadmap-diagnostic-box">
+                        <span class="diag-label">Health Diagnostic:</span>
+                        <p class="diag-text" id="roadmap-diagnostic-text">
+                            Evaluating score drivers and defect locations...
+                        </p>
+                    </div>
+
+                    <!-- Step-by-step guidance list -->
+                    <div class="roadmap-steps-container">
+                        <div class="steps-heading">Prioritized Changes &amp; Problem Locations:</div>
+                        <div class="steps-list" id="roadmap-steps-list">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Executive Summary Card -->
+                <div class="card ai-eval-card" id="ai-summary-panel">
+                    <div class="ai-eval-header">
+                        <div class="ai-title-wrap">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+                            <span class="ai-title">Executive AI Assessment</span>
+                        </div>
+                        <span class="engine-badge" id="ai-engine-tag">Neural Reasoning Engine</span>
+                    </div>
+                    <p class="ai-text" id="ai-exec-summary">
+                        Analysis complete. Review prioritized vulnerabilities and refactoring recommendations below.
+                    </p>
+                </div>
+
+                <!-- INTERACTIVE AI REPORT & ISSUE SELECTION SECTION -->
+                <div class="findings-wrapper">
+                    <div class="findings-topbar">
+                        <div class="findings-heading-group">
+                            <h3 class="findings-heading">Detected Findings</h3>
+                            <span class="findings-pill" id="findings-count-tag">0 issues</span>
+                        </div>
+
+                        <!-- Filter Chips -->
+                        <div class="filter-group">
+                            <button class="filter-btn active" onclick="app.filterIssues('ALL')">All</button>
+                            <button class="filter-btn btn-f-critical" onclick="app.filterIssues('CRITICAL')">Critical</button>
+                            <button class="filter-btn btn-f-high" onclick="app.filterIssues('HIGH')">High</button>
+                            <button class="filter-btn btn-f-medium" onclick="app.filterIssues('MEDIUM')">Medium</button>
+                            <button class="filter-btn btn-f-low" onclick="app.filterIssues('LOW')">Low</button>
+                            <button class="filter-btn btn-f-security" onclick="app.filterIssues('security')">Security</button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Issue Selection Toolbar -->
+                    <div class="card issue-select-toolbar">
+                        <div class="select-tools-left">
+                            <button class="btn-tool-sm" onclick="app.selectAllIssues()">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                Select All
+                            </button>
+                            <button class="btn-tool-sm" onclick="app.deselectAllIssues()">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                Deselect All
+                            </button>
+                            <span class="selected-count-badge" id="selected-count-tag">0 selected</span>
+                        </div>
+
+                        <div class="select-tools-right">
+                            <button class="btn-fix-action" id="btn-fix-selected" onclick="app.fixSelectedIssues()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                                Fix Selected Using AI
+                            </button>
+                            <button class="btn-fix-all-action" id="btn-fix-all" onclick="app.fixAllIssues()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"></path></svg>
+                                Fix All Using AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Issues List Container -->
+                    <div class="findings-list" id="issues-list-container">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- AI FIX PREVIEW & REAL VERIFICATION SECTION -->
+                <div class="card ai-fix-card hidden" id="ai-fix-preview-card">
+                    <div class="ai-fix-header">
+                        <div class="fix-title-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            <div>
+                                <h3 class="fix-heading">AI Fix Candidate Preview &amp; Real Verification</h3>
+                                <div class="fix-sub" id="fix-verification-sub">Candidate code verified with backend compiler and execution engine.</div>
+                            </div>
+                        </div>
+                        <div class="fix-header-badges">
+                            <span class="verification-pill" id="verification-status-pill">VERIFIED</span>
+                        </div>
+                    </div>
+
+                    <!-- Verification Diagnostics Banner -->
+                    <div class="verification-banner" id="verification-banner-box">
+                        <div class="verif-summary-text" id="verification-summary-text">
+                            Fix successfully validated. Syntax is clean and program runs without errors.
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step AI Fix Explanations -->
+                    <div class="fix-explanations-box" id="fix-explanations-list">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Side-by-Side Code Diff Viewer -->
+                    <div class="diff-viewer-wrapper">
+                        <div class="diff-header-row">
+                            <div class="diff-header-col">
+                                <span class="diff-col-title">ORIGINAL CODE</span>
+                                <span class="diff-col-tag original-tag">Base Version (v1)</span>
+                            </div>
+                            <div class="diff-header-col">
+                                <span class="diff-col-title">AI FIXED CODE</span>
+                                <span class="diff-col-tag fixed-tag">Candidate Version (v2)</span>
+                            </div>
+                        </div>
+
+                        <div class="diff-body-container" id="diff-body-grid">
+                            <!-- Side-by-side rows generated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Fixed Code Execution Comparison Modal / Area -->
+                    <div class="fixed-exec-box hidden" id="fixed-exec-box">
+                        <div class="fixed-exec-header">
+                            <strong>Fixed Code Execution Output:</strong>
+                            <span class="exec-status-pill" id="fixed-exec-status">SUCCESS</span>
+                        </div>
+                        <pre class="terminal-pre" id="fixed-exec-stdout"><code></code></pre>
+                    </div>
+
+                    <!-- Action Controls: Direct 1-Click Apply & Auto-Reanalyze -->
+                    <div class="fix-action-bar">
+                        <div class="fix-action-left">
+                            <button class="btn-discard" onclick="app.discardFix()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                Discard Candidate Fix
+                            </button>
+                        </div>
+                        <div class="fix-action-right">
+                            <button class="btn-run-fixed" onclick="app.runFixedCode()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                Run Fixed Code
+                            </button>
+                            <button class="btn-secondary-action" onclick="app.applyFixedCode()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                Apply to Editor Only
+                            </button>
+                            <button class="btn-apply-code" onclick="app.applyAndAutoReanalyze()">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                                Apply &amp; Auto Re-Analyze
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RE-ANALYSIS & REPORT COMPARISON DASHBOARD -->
+                <div class="card comparison-card hidden" id="comparison-dashboard-card">
+                    <div class="comp-header">
+                        <div class="comp-title-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                            <div>
+                                <h3 class="comp-heading">Fix Verification &amp; Report Comparison</h3>
+                                <div class="comp-sub" id="comp-timestamp-tag">Deterministic delta between Original and AI-Fixed code.</div>
+                            </div>
+                        </div>
+                        <div class="comp-score-delta-pill" id="comp-score-delta">+27 Points Gain</div>
+                    </div>
+
+                    <!-- Score Comparison 3-Grid Banner -->
+                    <div class="comp-score-banner">
+                        <div class="comp-score-col">
+                            <span class="comp-score-lbl">BEFORE (ORIGINAL)</span>
+                            <div class="comp-score-digit" id="comp-score-before">64</div>
+                            <span class="comp-score-grade" id="comp-grade-before">Grade D</span>
+                        </div>
+                        <div class="comp-score-col comp-col-arrow">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </div>
+                        <div class="comp-score-col comp-score-col-after">
+                            <span class="comp-score-lbl">AFTER (AI FIXED)</span>
+                            <div class="comp-score-digit val-green" id="comp-score-after">91</div>
+                            <span class="comp-score-grade val-green" id="comp-grade-after">Grade A</span>
+                        </div>
+                    </div>
+
+                    <!-- 3-Category Breakdown Grid: Resolved, Remaining, New -->
+                    <div class="comp-breakdown-grid">
+                        <!-- Resolved Issues Card -->
+                        <div class="comp-issues-box box-resolved">
+                            <div class="box-head">
+                                <span class="box-title">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" style="vertical-align:-2px; margin-right:5px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    Resolved Issues
+                                </span>
+                                <span class="box-count count-green" id="comp-resolved-count">0</span>
+                            </div>
+                            <ul class="comp-issues-ul" id="comp-resolved-list">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Remaining Issues Card -->
+                        <div class="comp-issues-box box-remaining">
+                            <div class="box-head">
+                                <span class="box-title">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" style="vertical-align:-2px; margin-right:5px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                    Remaining Issues
+                                </span>
+                                <span class="box-count count-yellow" id="comp-remaining-count">0</span>
+                            </div>
+                            <ul class="comp-issues-ul" id="comp-remaining-list">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Newly Introduced Issues Card -->
+                        <div class="comp-issues-box box-new">
+                            <div class="box-head">
+                                <span class="box-title">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" style="vertical-align:-2px; margin-right:5px;"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                    Newly Introduced Issues
+                                </span>
+                                <span class="box-count count-red" id="comp-new-count">0</span>
+                            </div>
+                            <ul class="comp-issues-ul" id="comp-new-list">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Delta Table -->
+                    <div class="comp-metrics-table-wrap">
+                        <div class="table-heading">Metrics Delta Telemetry:</div>
+                        <table class="comp-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th style="text-align:center;">Before</th>
+                                    <th style="text-align:center;">After</th>
+                                    <th style="text-align:center;">Change</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comp-metrics-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Comparison Download Action Bar: Comprehensive 4-Download Suite -->
+                    <div class="comp-download-suite">
+                        <div class="download-suite-heading">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px; margin-right:6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            Export &amp; Download Audit Reports:
+                        </div>
+                        <div class="download-suite-grid">
+                            <button class="btn-suite-download" onclick="app.downloadOriginalReport('html')">
+                                <div class="suite-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                </div>
+                                <div class="suite-meta">
+                                    <span class="suite-name">Original Report</span>
+                                    <span class="suite-sub">v1 Baseline Audit (.html / .pdf)</span>
+                                </div>
+                            </button>
+
+                            <button class="btn-suite-download" onclick="app.downloadFixedReport('html')">
+                                <div class="suite-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                </div>
+                                <div class="suite-meta">
+                                    <span class="suite-name">Fixed Code Report</span>
+                                    <span class="suite-sub">v2 Verified Audit (.html / .pdf)</span>
+                                </div>
+                            </button>
+
+                            <button class="btn-suite-download" onclick="app.downloadComparisonReport('html')">
+                                <div class="suite-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
+                                </div>
+                                <div class="suite-meta">
+                                    <span class="suite-name">Comparison Report</span>
+                                    <span class="suite-sub">Before vs After Delta (.html / .pdf)</span>
+                                </div>
+                            </button>
+
+                            <button class="btn-suite-download btn-suite-zip" onclick="app.downloadAllReportsPackage()">
+                                <div class="suite-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                </div>
+                                <div class="suite-meta">
+                                    <span class="suite-name">Download All Package (.ZIP)</span>
+                                    <span class="suite-sub">All Reports + v1/v2 Source Files</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Export & Share Action Bar -->
+                <div class="card footer-action-bar">
+                    <div class="footer-btn-group">
+                        <button class="btn-share-trigger" onclick="app.openShareModal()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                            Share &amp; Export Report
+                        </button>
+                        <button class="btn-primary-action" onclick="app.reanalyzeAppliedCode()">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"></path><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                            Re-analyze Code
+                        </button>
+                        <button class="btn-secondary-action" onclick="app.showWorkspaceTab('editor')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Back to Editor
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================================================================
+             PLATFORM EXPANSION VIEWS: AUTH, DASHBOARD, PROJECTS, REPO INTEL, PROFILE
+             ================================================================== -->
+
+        <!-- 1. AUTHENTICATION VIEW (/login & /signup) -->
+        <section class="platform-view hidden" id="view-auth">
+            <div class="auth-card-wrapper">
+                <div class="card auth-card">
+                    <div class="auth-brand-badge">CODEPULSE AI</div>
+                    <h2 class="auth-title" id="auth-heading">Developer Access</h2>
+                    <p class="auth-subtitle">Sign in or create your persistent developer account to manage repositories, link OAuth identities, and track historical project analyses.</p>
+
+                    <!-- Sign In / Sign Up Mode Switcher Tabs -->
+                    <div class="auth-mode-tabs">
+                        <button type="button" class="auth-mode-tab active" id="tab-auth-signin" onclick="app.switchAuthMode('signin')">Sign In</button>
+                        <button type="button" class="auth-mode-tab" id="tab-auth-signup" onclick="app.switchAuthMode('signup')">Create Account</button>
+                    </div>
+
+                    <!-- Mode A: Sign In Form -->
+                    <div id="auth-signin-pane" class="auth-pane">
+                        <div id="auth-signin-error" class="auth-alert-box auth-alert-error hidden"></div>
+                        <form class="auth-form" onsubmit="event.preventDefault(); app.submitSignIn();">
+                            <div>
+                                <label for="auth-signin-email">Email Address</label>
+                                <input type="email" id="auth-signin-email" class="auth-input" placeholder="developer@codepulse.local" required autocomplete="email">
+                            </div>
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                                    <label for="auth-signin-password" style="margin-bottom:0;">Password</label>
+                                    <button type="button" class="btn-text-link" onclick="app.openForgotPasswordModal()" style="font-size:0.78rem; color:var(--primary-blue); font-weight:600; padding:0; background:none; border:none; cursor:pointer;">Forgot Password?</button>
+                                </div>
+                                <input type="password" id="auth-signin-password" class="auth-input" placeholder="Enter your account password" required autocomplete="current-password">
+                            </div>
+                            <button type="submit" id="btn-submit-signin" class="auth-submit-btn">Sign In to CodePulse</button>
+                        </form>
+                    </div>
+
+                    <!-- Mode B: Create Account (Sign Up) Form -->
+                    <div id="auth-signup-pane" class="auth-pane hidden">
+                        <div id="auth-signup-error" class="auth-alert-box auth-alert-error hidden"></div>
+                        <form class="auth-form" onsubmit="event.preventDefault(); app.submitSignUp();">
+                            <div>
+                                <label for="auth-signup-name">Full Name</label>
+                                <input type="text" id="auth-signup-name" class="auth-input" placeholder="Anmol Developer" required>
+                            </div>
+                            <div>
+                                <label for="auth-signup-username">Username</label>
+                                <input type="text" id="auth-signup-username" class="auth-input" placeholder="anmol_dev" required>
+                            </div>
+                            <div>
+                                <label for="auth-signup-email">Work / Personal Email</label>
+                                <input type="email" id="auth-signup-email" class="auth-input" placeholder="developer@example.com" required autocomplete="email">
+                            </div>
+                            <div>
+                                <label for="auth-signup-password">Password (minimum 6 characters)</label>
+                                <input type="password" id="auth-signup-password" class="auth-input" placeholder="Enter your new password" minlength="6" required autocomplete="new-password">
+                            </div>
+                            <p class="auth-legal-note" style="font-size: 0.88rem; color: #64748b; margin: 8px 0 14px 0; line-height: 1.5;">
+                                By creating an account, you agree to the <a href="/terms" onclick="event.preventDefault(); app.navigatePlatform('terms');" style="color:var(--primary-blue); font-weight:600; text-decoration:underline;">Terms &amp; Conditions</a> and <a href="/privacy" onclick="event.preventDefault(); app.navigatePlatform('privacy');" style="color:var(--primary-blue); font-weight:600; text-decoration:underline;">Privacy Policy</a>.
+                            </p>
+                            <button type="submit" id="btn-submit-signup" class="auth-submit-btn">Create Developer Account</button>
+                        </form>
+                    </div>
+
+                    <div class="auth-divider">OR CONTINUE WITH</div>
+
+                    <div class="oauth-buttons-stack">
+                        <button type="button" class="btn-oauth btn-oauth-github" onclick="app.openGitHubConnectModal()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            Continue with GitHub
+                        </button>
+                        <button type="button" class="btn-oauth btn-oauth-google" onclick="app.openGoogleConnectModal()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 1.81-1.5 3.34-3.2 4.37v3.62h5.18c3.03-2.79 4.78-6.9 4.78-11.77 0-.8-.08-1.57-.23-2.32z" fill="#4285F4"/><path d="M12.18 22c4.32 0 7.95-1.43 10.6-3.88l-5.18-3.62c-1.43.96-3.26 1.53-5.42 1.53-4.17 0-7.7-2.81-8.96-6.6H-2.1v3.73C.54 18.4 5.94 22 12.18 22z" fill="#34A853"/><path d="M3.22 13.43a9.6 9.6 0 010-6.06V3.64H-2.1a15.98 15.98 0 000 14.32l5.32-4.53z" fill="#FBBC05"/><path d="M12.18 4.77c2.35 0 4.46.81 6.12 2.4l4.59-4.59C20.12.98 16.5 0 12.18 0 5.94 0 .54 3.6-2.1 8.84l5.32 3.73c1.26-3.79 4.79-6.8 8.96-6.8z" fill="#EA4335"/></svg>
+                            Continue with Google
+                        </button>
+                    </div>
+
+                    <!-- Development Mode Mock Login Box -->
+                    <div class="mock-auth-box" id="mock-auth-box">
+                        <div class="mock-auth-header">
+                            <span class="badge-dev-mode">DEVELOPMENT SANDBOX</span>
+                            <span>1-Click Seed Account Access (Zero Setup Required)</span>
+                        </div>
+                        <div class="mock-btn-grid">
+                            <button class="btn-mock-user" onclick="app.mockLogin('cp_user_demo_dev_001')">
+                                <strong>Login as Anmol Dev</strong>
+                                <span>demo@codepulse.local &bull; 3 Seeded Projects</span>
+                            </button>
+                            <button class="btn-mock-user" onclick="app.mockLogin('cp_user_demo_eng_002')">
+                                <strong>Login as Alex Morgan</strong>
+                                <span>engineer@codepulse.local &bull; IDOR Guard Account</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PERSONAL DASHBOARD VIEW (/dashboard) -->
+        <section class="platform-view hidden" id="view-dashboard">
+            <div class="dashboard-header-bar">
+                <div>
+                    <h2 class="platform-page-title" id="dash-welcome-title">Welcome back, Developer</h2>
+                    <p class="platform-page-sub">Your CodePulse Personal Engineering &amp; Repository Intelligence Dashboard</p>
+                </div>
+                <div class="dash-header-actions">
+                    <button class="btn-secondary-action" onclick="app.navigatePlatform('single')">
+                        Analyze Single File
+                    </button>
+                    <button class="btn-analyze" onclick="app.navigatePlatform('projects')">
+                        + New Project / Import Repo
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5 KPI Cards -->
+            <div class="dash-kpi-grid">
+                <div class="card dash-kpi-card">
+                    <span class="kpi-label">Projects</span>
+                    <div class="kpi-value" id="dash-kpi-projects">0</div>
+                    <span class="kpi-sub">Connected codebases</span>
+                </div>
+                <div class="card dash-kpi-card">
+                    <span class="kpi-label">Analyses</span>
+                    <div class="kpi-value" id="dash-kpi-analyses">0</div>
+                    <span class="kpi-sub">Historical commit runs</span>
+                </div>
+                <div class="card dash-kpi-card">
+                    <span class="kpi-label">Reports</span>
+                    <div class="kpi-value" id="dash-kpi-reports">0</div>
+                    <span class="kpi-sub">Generated audit packages</span>
+                </div>
+                <div class="card dash-kpi-card">
+                    <span class="kpi-label">Open Issues</span>
+                    <div class="kpi-value text-amber" id="dash-kpi-issues">0</div>
+                    <span class="kpi-sub">Across active projects</span>
+                </div>
+                <div class="card dash-kpi-card">
+                    <span class="kpi-label">Critical Findings</span>
+                    <div class="kpi-value text-red" id="dash-kpi-critical">0</div>
+                    <span class="kpi-sub">High-priority attention</span>
+                </div>
+            </div>
+
+            <!-- Recent Projects Table -->
+            <div class="card platform-section-card">
+                <div class="section-card-header">
+                    <h3>Recent Projects</h3>
+                    <button class="btn-text-link" onclick="app.navigatePlatform('projects')">View All Projects &rarr;</button>
+                </div>
+                <div id="dash-recent-projects-list" class="project-list-grid"></div>
+            </div>
+        </section>
+
+        <!-- 3. PROJECTS & REPOSITORY IMPORT VIEW (/projects) -->
+        <section class="platform-view hidden" id="view-projects">
+            <div class="dashboard-header-bar">
+                <div>
+                    <h2 class="platform-page-title">Projects &amp; Repository Intelligence</h2>
+                    <p class="platform-page-sub">Import complete repositories via GitHub OAuth, upload project ZIP archives, or launch a live multi-language demo analysis.</p>
+                </div>
+            </div>
+
+            <!-- New Project Import Wizard -->
+            <div class="card platform-section-card">
+                <div class="section-card-header">
+                    <h3>Import or Create New Project</h3>
+                    <div class="segment-tabs">
+                        <button class="tab-item active" id="imp-tab-demo" onclick="app.switchImportTab('demo')">1-Click Demo Repo</button>
+                        <button class="tab-item" id="imp-tab-zip" onclick="app.switchImportTab('zip')">Upload Project ZIP</button>
+                        <button class="tab-item" id="imp-tab-github" onclick="app.switchImportTab('github')">GitHub Repository</button>
+                    </div>
+                </div>
+
+                <!-- Tab 1: 1-Click Multi-Language Demo Repo -->
+                <div id="import-pane-demo" class="import-pane">
+                    <div class="demo-repo-banner">
+                        <div>
+                            <h4>Multi-Language Enterprise Demo Repository</h4>
+                            <p>Creates an isolated multi-module repository containing Python (Flask routes &amp; SQLite), JavaScript (React/Fetch API client), C/C++ memory modules, Java, and SQL schemas. Runs full discovery, cross-file symbol resolution, dependency graph, and AI project intelligence.</p>
+                        </div>
+                        <button class="btn-analyze" onclick="app.importSampleRepository()">
+                            Launch Multi-Language Repo Analysis
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Upload ZIP Archive -->
+                <div id="import-pane-zip" class="import-pane hidden">
+                    <div class="zip-upload-form">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label>Project Name</label>
+                                <input type="text" id="zip-project-name" class="platform-input" placeholder="e.g., My Backend Microservice">
+                            </div>
+                            <div class="form-group">
+                                <label>Description (Optional)</label>
+                                <input type="text" id="zip-project-desc" class="platform-input" placeholder="Multi-language software project">
+                            </div>
+                        </div>
+                        <div class="zip-file-bar">
+                            <input type="file" id="zip-file-input" accept=".zip" class="platform-input">
+                            <button class="btn-analyze" onclick="app.uploadZipProject()">Upload &amp; Analyze ZIP</button>
+                        </div>
+                        <p class="form-hint">Protected by Zip-Slip path traversal guard. Automatically ignores <code>.git/</code>, <code>node_modules/</code>, <code>__pycache__/</code>, <code>venv/</code>, and binaries.</p>
+                    </div>
+                </div>
+
+                <!-- Tab 3: GitHub Repository Import -->
+                <div id="import-pane-github" class="import-pane hidden">
+                    <!-- Shown if GitHub is not connected -->
+                    <div id="gh-not-connected-banner" class="demo-repo-banner hidden" style="border-color: #f59e0b; margin-bottom: 12px;">
+                        <div>
+                            <h4>GitHub is not connected</h4>
+                            <p>Connect your GitHub account before importing repositories (Read-only repository scope).</p>
+                        </div>
+                        <button class="btn-analyze" onclick="app.navigatePlatform('profile')">Connect GitHub</button>
+                    </div>
+
+                    <div class="github-import-toolbar">
+                        <input type="text" id="gh-repo-search" class="platform-input" style="flex:1;" placeholder="Search your repositories or enter owner/repo..." oninput="app.filterGithubRepos(this.value)">
+                        <button class="btn-secondary-action" onclick="app.loadGithubRepositories()">Refresh GitHub Repos</button>
+                    </div>
+
+                    <!-- Repository Tree Review & Branch Selection Panel (Section 19 & 47) -->
+                    <div id="gh-repo-review-box" class="card hidden" style="background: var(--bg-surface); border: 1px solid var(--border-hover); padding: 16px; margin: 12px 0;">
+                        <div class="section-card-header" style="margin-bottom: 10px;">
+                            <div>
+                                <h4 id="gh-review-title" style="color:var(--text-pure);">anmol_dev/codepulse-ai</h4>
+                                <span class="muted-note" id="gh-review-meta">Commit: a81f42c &bull; Read-only inspection</span>
+                            </div>
+                            <div style="display:flex; gap:10px; align-items:center;">
+                                <label style="font-size:0.88rem; font-weight:600; color:var(--text-secondary);">Branch:</label>
+                                <select id="gh-review-branch-select" class="platform-select"></select>
+                                <button class="btn-analyze" onclick="app.confirmImportGithubRepo()">Analyze Repository</button>
+                            </div>
+                        </div>
+                        <div style="font-size:0.86rem; font-weight:500; color:var(--text-secondary); margin-bottom:8px;">Repository Structure Preview (Excluded automatically: <code>.git/</code>, <code>node_modules/</code>, <code>__pycache__/</code>, <code>venv/</code>):</div>
+                        <pre id="gh-review-tree-pre" style="font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; color: #1e3a8a; background: #eff6ff; border: 1px solid #dbeafe; padding: 12px; border-radius: 6px; max-height: 200px; overflow-y: auto;"></pre>
+                    </div>
+
+                    <div id="gh-repos-container" class="gh-repos-list">
+                        <p class="muted-note">Loading accessible GitHub repositories...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All User Projects List -->
+            <div class="card platform-section-card">
+                <div class="section-card-header">
+                    <h3>Your Projects</h3>
+                </div>
+                <div id="all-projects-container" class="project-list-grid"></div>
+            </div>
+        </section>
+
+        <!-- 4. PROJECT HEALTH & REPOSITORY INTELLIGENCE VIEW (/projects/<id>) -->
+        <section class="platform-view hidden" id="view-project-detail">
+            <div class="dashboard-header-bar">
+                <div>
+                    <div class="breadcrumb-row">
+                        <button class="btn-text-link" onclick="app.navigatePlatform('projects')">&larr; Back to Projects</button>
+                        <span>/</span>
+                        <span id="pdet-source-badge" class="meta-pill">GITHUB</span>
+                        <span id="pdet-branch-badge" class="meta-pill">branch: main</span>
+                        <span id="pdet-commit-badge" class="meta-pill">commit: a81f42c</span>
+                    </div>
+                    <h2 class="platform-page-title" id="pdet-title">Project Name</h2>
+                    <p class="platform-page-sub" id="pdet-desc">Project description</p>
+                </div>
+                <div class="dash-header-actions">
+                    <button class="btn-secondary-action" onclick="app.exportCurrentProjectReport('html')">Open Full Report</button>
+                    <button class="btn-secondary-action" onclick="app.exportCurrentProjectReport('md')">Export .MD</button>
+                    <button class="btn-secondary-action" onclick="app.exportCurrentProjectReport('doc')">Export .DOC</button>
+                    <button class="btn-analyze" onclick="app.triggerProjectReanalysis()">Re-Analyze Project</button>
+                </div>
+            </div>
+
+            <!-- Live Analysis Progress Tracker (Shown while queued/running) -->
+            <div class="card hidden" id="pdet-progress-card" style="padding: 20px; margin-bottom: 18px; border-color: #2563eb;">
+                <h3 style="margin-bottom: 8px;">Analyzing Repository... <span id="pdet-progress-status" class="meta-pill">discovering</span></h3>
+                <div class="repo-progress-steps" id="pdet-progress-steps">
+                    <span class="r-step done">[1] Repository imported</span>
+                    <span class="r-step active">[2] File discovery &amp; ignore rules</span>
+                    <span class="r-step">[3] Multi-language static analysis</span>
+                    <span class="r-step">[4] Cross-file &amp; dependency graph</span>
+                    <span class="r-step">[5] Project intelligence synthesis</span>
+                </div>
+            </div>
+
+            <!-- Project Health Bars (Explicitly labeled as CodePulse Heuristics) -->
+            <div class="dash-kpi-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="card dash-kpi-card">
+                    <span class="kpi-label">Overall Quality (Heuristic)</span>
+                    <div class="kpi-value" id="pdet-score-quality">84</div>
+                    <div class="health-bar-track"><div class="health-bar-fill" id="pdet-bar-quality" style="width: 84%;"></div></div>
+                </div>
+                <div class="card dash-kpi-card">
+                    <span class="kpi-label">Security Heuristic</span>
+                    <div class="kpi-value" id="pdet-score-security">85</div>
+                    <div class="health-bar-track"><div class="health-bar-fill" id="pdet-bar-security" style="width: 85%;"></div></div>
+                </div>
+                <div class="card dash-kpi-card">
+                    <span class="kpi-label">Maintainability Heuristic</span>
+                    <div class="kpi-value" id="pdet-score-maint">88</div>
+                    <div class="health-bar-track"><div class="health-bar-fill" id="pdet-bar-maint" style="width: 88%;"></div></div>
+                </div>
+                <div class="card dash-kpi-card">
+                    <span class="kpi-label">Files / Total Issues</span>
+                    <div class="kpi-value" id="pdet-files-issues">12 / 6</div>
+                    <span class="kpi-sub" id="pdet-cc-sub">Avg Complexity (CC): 3.4</span>
+                </div>
+            </div>
+
+            <!-- Language Distribution Bar -->
+            <div class="card platform-section-card" style="padding: 16px 20px;">
+                <div class="section-card-header" style="margin-bottom: 10px;">
+                    <h4>Language Distribution <span class="muted-note">(Calculated from detected non-blank source lines)</span></h4>
+                </div>
+                <div id="pdet-lang-chips" class="lang-chips-row"></div>
+            </div>
+
+            <!-- Sub-navigation Tabs for Project Intelligence -->
+            <div class="workspace-nav-bar" style="margin-bottom: 16px;">
+                <button class="w-nav-tab active" id="ptab-btn-ai" onclick="app.switchProjectTab('ai')">AI Project Intelligence</button>
+                <button class="w-nav-tab" id="ptab-btn-files" onclick="app.switchProjectTab('files')">File Explorer &amp; Modules</button>
+                <button class="w-nav-tab" id="ptab-btn-issues" onclick="app.switchProjectTab('issues')">Project Issue Explorer</button>
+                <button class="w-nav-tab" id="ptab-btn-deps" onclick="app.switchProjectTab('deps')">Dependencies &amp; Integration</button>
+                <button class="w-nav-tab" id="ptab-btn-history" onclick="app.switchProjectTab('history')">Commit History &amp; Comparison</button>
+            </div>
+
+            <!-- Sub-Tab 1: AI Project Intelligence -->
+            <div class="card platform-section-card" id="ptab-pane-ai">
+                <h3>Executive AI Project Assessment</h3>
+                <p class="muted-note" style="margin-bottom: 14px;">Generated from hierarchical static repository summaries, dependency telemetry, and detected findings.</p>
+                <div class="ai-intel-grid">
+                    <div class="ai-intel-box">
+                        <h4>Project Overview</h4>
+                        <p id="pdet-ai-overview">Loading project summary...</p>
+                    </div>
+                    <div class="ai-intel-box">
+                        <h4>Architecture &amp; Coupling Observations</h4>
+                        <p id="pdet-ai-arch" style="white-space: pre-line;">Loading architecture observations...</p>
+                    </div>
+                    <div class="ai-intel-box">
+                        <h4>Cross-File &amp; Integration Analysis</h4>
+                        <p id="pdet-ai-integ" style="white-space: pre-line;">Loading integration analysis...</p>
+                    </div>
+                    <div class="ai-intel-box">
+                        <h4>Recommended Action Plan</h4>
+                        <p id="pdet-ai-plan" style="white-space: pre-line;">Loading prioritized action plan...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-Tab 2: File Explorer -->
+            <div class="card platform-section-card hidden" id="ptab-pane-files">
+                <div class="section-card-header">
+                    <h3>Project File Explorer</h3>
+                    <span class="muted-note">Click any file row to filter issues for that file</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="platform-table">
+                        <thead>
+                            <tr>
+                                <th>File Path</th>
+                                <th>Language</th>
+                                <th>Lines (LOC)</th>
+                                <th>Complexity (CC)</th>
+                                <th>Maintainability (MI)</th>
+                                <th>Issues</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pdet-files-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-Tab 3: Project Issue Explorer -->
+            <div class="card platform-section-card hidden" id="ptab-pane-issues">
+                <div class="section-card-header">
+                    <h3>Project Issue Explorer</h3>
+                    <div class="filter-bar-inline">
+                        <select id="pdet-issue-sev-filter" class="platform-select" onchange="app.renderProjectIssues()">
+                            <option value="ALL">All Severities</option>
+                            <option value="CRITICAL">Critical</option>
+                            <option value="HIGH">High</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="LOW">Low</option>
+                        </select>
+                        <select id="pdet-issue-cat-filter" class="platform-select" onchange="app.renderProjectIssues()">
+                            <option value="ALL">All Categories</option>
+                            <option value="security">Security</option>
+                            <option value="integration">Cross-File Integration</option>
+                            <option value="complexity">Complexity</option>
+                            <option value="bug-risk">Bug Risk</option>
+                            <option value="performance">Performance</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="pdet-issues-list" class="project-issues-stack"></div>
+            </div>
+
+            <!-- Sub-Tab 4: Dependencies & Cross-File Integration -->
+            <div class="card platform-section-card hidden" id="ptab-pane-deps">
+                <h3>Dependency Structure &amp; Cross-Language Integration</h3>
+                <div class="dash-kpi-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 14px;">
+                    <div class="stat-mini-box">
+                        <span class="kpi-label">Module Connections</span>
+                        <div class="kpi-value" id="pdet-dep-count">0</div>
+                    </div>
+                    <div class="stat-mini-box">
+                        <span class="kpi-label">Circular Dependency Loops</span>
+                        <div class="kpi-value" id="pdet-circ-count">0</div>
+                    </div>
+                    <div class="stat-mini-box">
+                        <span class="kpi-label">Detected Test Files</span>
+                        <div class="kpi-value" id="pdet-test-count">0</div>
+                    </div>
+                </div>
+                <div id="pdet-integration-findings" style="margin-top: 16px;"></div>
+            </div>
+
+            <!-- Sub-Tab 5: Commit History & Comparison -->
+            <div class="card platform-section-card hidden" id="ptab-pane-history">
+                <div class="section-card-header">
+                    <h3>Commit-Aware Analysis History</h3>
+                    <button class="btn-secondary-action" onclick="app.compareLatestProjectAnalyses()">Compare Latest 2 Runs (v1 vs v2)</button>
+                </div>
+                <div id="pdet-comparison-box" class="hidden" style="margin-bottom: 18px;"></div>
+                <div id="pdet-history-list" class="project-list-grid"></div>
+            </div>
+        </section>
+
+        <!-- 5. USER PROFILE & CONNECTED ACCOUNTS VIEW (/profile) -->
+        <section class="platform-view hidden" id="view-profile">
+            <div class="dashboard-header-bar">
+                <div>
+                    <h2 class="platform-page-title">Developer Profile &amp; Connected Identities</h2>
+                    <p class="platform-page-sub">Manage your CodePulse identity and link GitHub &amp; Google OAuth accounts under a single unified user profile.</p>
+                </div>
+            </div>
+
+            <div class="profile-grid-2">
+                <!-- Left: Profile Details -->
+                <div class="card platform-section-card">
+                    <h3>Profile Information</h3>
+                    <div class="profile-user-header">
+                        <img id="prof-avatar-img" src="/static/avatar-default.svg" alt="Avatar" class="prof-avatar-large">
+                        <div>
+                            <h4 id="prof-display-name">Anmol Dev</h4>
+                            <p id="prof-display-email" class="muted-note">demo@codepulse.local</p>
+                            <span id="prof-display-id" class="meta-pill">ID: cp_user_demo_dev_001</span>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 16px;">
+                        <label>Full Name</label>
+                        <input type="text" id="prof-edit-name" class="platform-input">
+                    </div>
+                    <button class="btn-analyze" style="margin-top: 12px;" onclick="app.saveProfileChanges()">Save Profile</button>
+                </div>
+
+                <!-- Right: Connected OAuth Accounts (Account Linking) -->
+                <div class="card platform-section-card">
+                    <h3>Connected OAuth Accounts</h3>
+                    <p class="muted-note" style="margin-bottom: 16px;">Link both GitHub and Google to sign in with either provider without creating duplicate accounts.</p>
+                    <div id="prof-accounts-list" class="connected-accounts-stack"></div>
+                </div>
+            </div>
+
+            <!-- Account Security & Password Credentials -->
+            <div class="card platform-section-card" id="profile-security-card" style="margin-top: 24px;">
+                <div class="section-card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--primary-blue);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <div>
+                            <h3 style="margin: 0; font-size: 1.05rem;">Account Security &amp; Password</h3>
+                            <p class="muted-note" style="margin: 3px 0 0 0; font-size: 0.9rem;">Manage direct email credentials, 72-hour update cooldown, and password reuse policies.</p>
+                        </div>
+                    </div>
+                    <span id="prof-pwd-status-badge" class="meta-pill">Checking...</span>
+                </div>
+
+                <div id="prof-pwd-content">
+                    <p class="muted-note">Loading password security status...</p>
+                </div>
+            </div>
+
+            <!-- Appearance & Accessibility Preferences -->
+            <div class="card platform-section-card" id="profile-appearance-card" style="margin-top: 24px;">
+                <div class="section-card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--primary-blue);"><path d="M4 19V5h16v14"></path><path d="M12 5v14"></path></svg>
+                        <div>
+                            <h3 style="margin: 0; font-size: 1.05rem;">Appearance &amp; Accessibility Preferences</h3>
+                            <p class="muted-note" style="margin: 3px 0 0 0; font-size: 0.9rem;">Customize interface scaling and code editor typography for comfortable, strain-free reading.</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                    <div style="background: #f8fafc; border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 16px;">
+                        <label style="display: block; font-weight: 600; font-size: 0.95rem; color: var(--text-pure); margin-bottom: 6px;">Global Interface Font Scale</label>
+                        <p class="muted-note" style="font-size: 0.86rem; margin-bottom: 12px;">Scales text across navigation, dashboards, tables, metrics, and modals.</p>
+                        <div class="font-size-toggle-group" style="width: 100%;">
+                            <button class="btn-font-toggle active" data-scale="md" onclick="app.setFontScale('md')" style="width: 100%; padding: 8px 14px; font-size: 0.94rem; text-align: center; cursor: default;">Active Typography: Size A (Standard 18px)</button>
+                        </div>
+                    </div>
+                    <div style="background: #f8fafc; border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 16px;">
+                        <label style="display: block; font-weight: 600; font-size: 0.95rem; color: var(--text-pure); margin-bottom: 6px;">Code Editor Font Size</label>
+                        <p class="muted-note" style="font-size: 0.86rem; margin-bottom: 12px;">Adjusts monospace source code editor and terminal output text size.</p>
+                        <select id="profile-editor-font-size-select" class="platform-input" onchange="app.setEditorFontSize(this.value)" style="width: 100%; background: #ffffff;">
+                            <option value="14">14px (Compact)</option>
+                            <option value="15">15px (Standard Code)</option>
+                            <option value="16" selected>16px (Recommended Readable Default)</option>
+                            <option value="18">18px (Comfortable Large)</option>
+                            <option value="20">20px (Extra Large)</option>
+                            <option value="22">22px (Maximum Focus)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danger Zone: Permanent Account Deletion -->
+            <div class="card danger-zone-card" style="margin-top: 24px; padding: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <h3 style="color: #dc2626; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin: 0;">Danger Zone</h3>
+                        </div>
+                        <h4 style="color: var(--text-pure); font-size: 0.95rem; margin-bottom: 4px;">Delete Developer Account</h4>
+                        <p class="muted-note" style="max-width: 650px; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); margin: 0;">
+                            Permanently delete your CodePulse developer account. If connected with GitHub or Google, this removes all identity linkages, token references, repository reports, and audit history. This action cannot be reversed.
+                        </p>
+                    </div>
+                    <button type="button" class="btn-danger-action" id="btn-open-delete-account-modal" onclick="app.openDeleteAccountModal()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                        Delete Account
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PRIVACY POLICY VIEW (/privacy) -->
+        <section class="platform-view hidden" id="view-privacy">
+            <div class="legal-page-header">
+                <div class="legal-header-meta">
+                    <button class="btn-text-link" onclick="app.navigatePlatform('single')">&larr; Return to CodePulse Workspace</button>
+                    <span class="meta-pill">LEGAL &amp; COMPLIANCE</span>
+                    <span class="meta-pill">DOMAIN: <span id="privacy-custom-domain">codepulse.dev</span></span>
+                </div>
+                <h1 class="legal-page-title">Privacy Policy</h1>
+                <p class="legal-page-sub">Effective Date: October 2026 | Last Updated: October 2026</p>
+                <div class="legal-lead-card">
+                    <strong>Zero AI Model Training Guarantee:</strong> CodePulse AI does not use, store, or sell user source code or repository contents to train public or proprietary AI/ML models. Source code submitted for analysis remains the exclusive intellectual property of the author.
+                </div>
+            </div>
+
+            <div class="legal-content-card card">
+                <article class="legal-article">
+                    <section class="legal-section">
+                        <h3>1. Introduction &amp; Scope</h3>
+                        <p>This Privacy Policy explains how CodePulse AI ("CodePulse", "we", "us", or "our") collects, protects, processes, and disposes of information when you use our code quality evaluation platform, access our REST API services, connect external OAuth identities, or submit source code and repositories for analysis.</p>
+                        <p>We believe in developer privacy by design: our static analysis, Abstract Syntax Tree (AST) parsing, and sandboxed dynamic execution pipelines are architected to evaluate software code with minimum data retention and zero commercial monetization of customer source files.</p>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>2. Core Privacy Principle: Zero Model Training on User Source Code</h3>
+                        <p>We maintain an irrevocable commitment regarding user intellectual property:</p>
+                        <ul>
+                            <li><strong>Zero AI Training:</strong> Your source code, AST graphs, refactored candidates, and commit histories are never used to train, retrain, evaluate, or fine-tune public or third-party AI or Machine Learning foundation models.</li>
+                            <li><strong>Ephemeral Single-File Analysis:</strong> Code submitted directly via the single-file web editor is analyzed entirely in-memory and discarded immediately upon completion of the analysis session.</li>
+                            <li><strong>Isolated Repository Scanning:</strong> Multi-file repositories imported via GitHub or uploaded as archives are isolated per authenticated developer user and protected by Row-Level Security (RLS) and strict IDOR access control guards.</li>
+                        </ul>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>3. Information We Collect</h3>
+                        <p>We collect only the minimum information necessary to authenticate developers and deliver code quality audits:</p>
+                        <ul>
+                            <li><strong>Developer Account Information:</strong> Full name, email address, chosen username, and encrypted password credentials (hashed with PBKDF2/bcrypt and cryptographically salted).</li>
+                            <li><strong>OAuth Identifiers &amp; Tokens:</strong> When you connect GitHub or Google accounts, we receive provider user IDs, verified email addresses, public profile avatars, and authorized access tokens. GitHub Personal Access Tokens (PATs) are encrypted at rest using AES-256 and used solely to fetch repositories upon your explicit request.</li>
+                            <li><strong>Analysis Telemetry &amp; Metrics:</strong> We compute and store objective mathematical telemetry including Cyclomatic Complexity, Maintainability Index, Line Counts (LOC), Halstead volume metrics, compiler exit codes, and detected CWE/OWASP defect classifications. Telemetry captures structural metadata, not proprietary commercial logic.</li>
+                        </ul>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>4. Ephemeral Sandboxed Execution Environment</h3>
+                        <p>When you enable dynamic code execution or automated verification of candidate fixes, code runs in secure, restricted sandboxes with the following controls:</p>
+                        <ul>
+                            <li><strong>Network Isolation:</strong> Sandbox execution containers are denied outbound and inbound network access, preventing external data exfiltration or socket connections.</li>
+                            <li><strong>Strict Compute Quotas:</strong> Hard resource constraints are enforced, including a 15-second execution timeout ceiling, CPU limits, and memory caps.</li>
+                            <li><strong>Immediate Filesystem Disposal:</strong> Temporary execution directories on the host operating system are deleted immediately after execution terminates.</li>
+                        </ul>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>5. Third-Party Infrastructure &amp; Integrations</h3>
+                        <p>CodePulse integrates with trusted third-party cloud infrastructure providers:</p>
+                        <ul>
+                            <li><strong>Supabase Cloud:</strong> Managed cloud PostgreSQL storage for developer authentication state, project metadata, and encrypted OAuth references. Supabase operates in SOC 2 Type II compliant data centers with TLS 1.3 in transit and AES-256 at rest.</li>
+                            <li><strong>GitHub REST API:</strong> Used strictly to fetch authorized repository branches, commit histories, and file trees when explicitly invoked by you.</li>
+                            <li><strong>Google Identity Services:</strong> Used for secure single sign-on authentication and verified email confirmation.</li>
+                        </ul>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>6. Security Architecture &amp; Data Safeguards</h3>
+                        <p>We apply industry standard cybersecurity controls to protect your data:</p>
+                        <ul>
+                            <li><strong>In-Transit Encryption:</strong> All platform communications enforce HTTPS with TLS 1.3 encryption.</li>
+                            <li><strong>At-Rest Encryption:</strong> Database fields containing authentication credentials, session secrets, and OAuth tokens are encrypted with AES-256.</li>
+                            <li><strong>IDOR Protection:</strong> Every project, analysis, and report endpoint enforces strict user ownership checks (Insecure Direct Object Reference guards), preventing unauthorized tenant data access.</li>
+                        </ul>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>7. Data Subject Rights (GDPR &amp; CCPA Compliance)</h3>
+                        <p>Under the General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and applicable global data privacy laws, you have the following rights:</p>
+                        <ul>
+                            <li><strong>Right of Access &amp; Portability:</strong> You can export full audit reports in PDF, DOC, HTML, JSON, and Markdown formats at any time.</li>
+                            <li><strong>Right to Rectification:</strong> You may modify your personal details directly through your Profile settings.</li>
+                            <li><strong>Right to Erasure (Right to be Forgotten):</strong> You can delete any individual project, analysis run, or delete your entire CodePulse user account. Account deletion permanently removes all associated records, metadata, and connected credentials.</li>
+                            <li><strong>Right to Revoke Access:</strong> You can instantly unlink your GitHub or Google accounts from your profile at any time.</li>
+                        </ul>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>8. Cookies and Session State</h3>
+                        <p>CodePulse utilizes only strictly necessary functional cookies and local storage tokens required for user authentication, CSRF defense, and editor state. We do not use third-party advertising cookies, cross-site trackers, or commercial marketing scripts.</p>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>9. Contact Information &amp; Data Protection</h3>
+                        <p>If you have questions, privacy requests, or wish to exercise your data rights, please contact our privacy and security team:</p>
+                        <p><strong>Email:</strong> <a href="mailto:privacy@codepulse.dev" style="color: #60a5fa; text-decoration: underline;">privacy@codepulse.dev</a><br>
+                        <strong>Security Disclosures:</strong> <a href="mailto:security@codepulse.dev" style="color: #60a5fa; text-decoration: underline;">security@codepulse.dev</a></p>
+                    </section>
+                </article>
+            </div>
+        </section>
+
+        <!-- 7. TERMS AND CONDITIONS VIEW (/terms) -->
+        <section class="platform-view hidden" id="view-terms">
+            <div class="legal-page-header">
+                <div class="legal-header-meta">
+                    <button class="btn-text-link" onclick="app.navigatePlatform('single')">&larr; Return to CodePulse Workspace</button>
+                    <span class="meta-pill">TERMS OF SERVICE</span>
+                    <span class="meta-pill">DOMAIN: <span id="terms-custom-domain">codepulse.dev</span></span>
+                </div>
+                <h1 class="legal-page-title">Terms and Conditions of Service</h1>
+                <p class="legal-page-sub">Effective Date: October 2026 | Last Updated: October 2026</p>
+                <div class="legal-lead-card">
+                    <strong>100% Developer Ownership:</strong> You retain complete, unrestricted intellectual property ownership over all source code you upload, analyze, or generate through CodePulse AI. CodePulse claims zero copyright, ownership, or commercial claim over your code.
+                </div>
+            </div>
+
+            <div class="legal-content-card card">
+                <article class="legal-article">
+                    <section class="legal-section">
+                        <h3>1. Agreement to Terms</h3>
+                        <p>These Terms and Conditions of Service ("Terms") constitute a legally binding agreement between you ("User", "Developer", "you") and CodePulse AI ("CodePulse", "we", "us", or "our") governing your access to and use of the CodePulse application, APIs, CLI utilities, and related software audit tools.</p>
+                        <p>By registering an account, submitting source code, connecting OAuth identities, or using the platform, you agree to comply with and be bound by these Terms.</p>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>2. Intellectual Property Rights &amp; 100% Customer Ownership</h3>
+                        <p>We respect developer intellectual property. Our ownership terms are straightforward and unequivocal:</p>
+                        <ul>
+                            <li><strong>Customer Source Code:</strong> You retain sole, exclusive, and unencumbered ownership of all copyright, patent, trademark, and trade secret rights in and to any source code, software repositories, configuration files, and documentation that you submit to CodePulse.</li>
+                            <li><strong>Generated Candidate Fixes:</strong> Any refactored code snippets, security remediation suggestions, or unified diffs generated by CodePulse AI for your submitted source code become your exclusive property upon creation.</li>
+                            <li><strong>Limited Processing License:</strong> You grant CodePulse only a limited, non-exclusive, revocable license strictly necessary to parse AST representations, run isolated compilation and sandboxed execution, and render audit reports during your session.</li>
+                            <li><strong>Platform IP:</strong> The CodePulse platform, including its user interface, algorithms, AST analysis heuristics, machine learning defect prediction classifiers, and documentation, remains the exclusive property of CodePulse.</li>
+                        </ul>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>3. Acceptable Use Policy &amp; Sandbox Safety Rules</h3>
+                        <p>You agree to use CodePulse strictly for lawful software engineering and security analysis purposes. You agree that you will not:</p>
+                        <ul>
+                            <li>Submit, upload, or execute malicious software, worms, trojans, ransomware, or code designed to damage or compromise computer systems.</li>
+                            <li>Attempt to escape, circumvent, or exploit vulnerabilities in the isolated sandbox execution environment or underlying host infrastructure.</li>
+                            <li>Conduct Denial of Service (DoS) or Distributed Denial of Service (DDoS) attacks against CodePulse infrastructure or third-party targets.</li>
+                            <li>Attempt unauthorized access to other users accounts, projects, or repository telemetry (IDOR probing or credential stuffing).</li>
+                            <li>Submit source code that infringes upon third-party intellectual property rights, non-disclosure agreements, or trade secrets.</li>
+                        </ul>
+                        <p>Violation of this Acceptable Use Policy may result in immediate suspension or termination of your account and reporting to appropriate legal authorities.</p>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>4. AI-Assisted Code Refactoring &amp; Compiler Disclaimers</h3>
+                        <p>CodePulse provides automated static analysis, heuristic defect identification, and AI-assisted candidate fixes to assist developers. However, software verification requires human review:</p>
+                        <ul>
+                            <li><strong>Advisory Nature:</strong> Code quality scores, defect severities, and AI-generated refactorings are provided for informational and diagnostic purposes on an "AS IS" and "AS AVAILABLE" basis.</li>
+                            <li><strong>Developer Review Responsibility:</strong> While CodePulse validates candidate code syntax through backend compilers and isolated sandboxes, automated checks cannot replace comprehensive unit testing, integration testing, and human code review for production readiness.</li>
+                            <li><strong>No Warranty of Bug-Free Output:</strong> CodePulse does not warrant that refactored code will be completely bug-free, meet specific business requirements, or execute without errors under non-standard runtime conditions. You assume full responsibility for evaluating and verifying all code prior to deployment.</li>
+                        </ul>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>5. Compute Limits, Quotas &amp; Fair Use</h3>
+                        <p>To ensure system stability, equitable compute distribution, and reliable availability for all developers, CodePulse enforces operational boundaries:</p>
+                        <ul>
+                            <li>Maximum repository project upload size: 50MB.</li>
+                            <li>Maximum individual source file size: 2MB.</li>
+                            <li>Maximum sandboxed execution duration: 15 seconds per execution run.</li>
+                            <li>Rate limits apply to automated API requests to maintain fair resource allocation.</li>
+                        </ul>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>6. Account Security &amp; Token Management</h3>
+                        <p>You are responsible for maintaining the confidentiality of your account credentials, passwords, and GitHub Personal Access Tokens (PATs). You agree to immediately notify us at <a href="mailto:security@codepulse.dev" style="color:#60a5fa; text-decoration:underline;">security@codepulse.dev</a> if you suspect any unauthorized access to your account.</p>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>7. Limitation of Liability</h3>
+                        <p>To the maximum extent permitted by applicable law, CodePulse, its creators, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data loss, production outages, software bugs, or business interruption arising out of or in connection with your use of the platform or reliance on generated code fixes.</p>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>8. Account Termination</h3>
+                        <p>You may terminate your CodePulse account at any time via your Profile settings, which initiates permanent erasure of your user records. We reserve the right to suspend or terminate accounts that breach these Terms or pose security threats to platform operations.</p>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>9. Governing Law</h3>
+                        <p>These Terms shall be governed by and construed in accordance with the laws of the State of Delaware, United States, without regard to conflict of law principles. Any legal disputes arising under these Terms shall be resolved in the state or federal courts located in Delaware.</p>
+                    </section>
+
+                    <section class="legal-section">
+                        <h3>10. Contact Inquiries</h3>
+                        <p>For questions or legal correspondence regarding these Terms and Conditions, please contact:</p>
+                        <p><strong>Email:</strong> <a href="mailto:legal@codepulse.dev" style="color: #60a5fa; text-decoration: underline;">legal@codepulse.dev</a><br>
+                        <strong>Physical Inquiries:</strong> CodePulse AI Legal Department, Delaware, USA</p>
+                    </section>
+                </article>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="footer-info">
+                <span>CodePulse AI &bull; Multi-Language Static &amp; Dynamic Code Intelligence</span>
+                <span class="footer-sub">Heuristic Static Analysis + Sandboxed Execution + Random Forest ML + Neural LLM Fixation</span>
+            </div>
+            <div class="footer-legal-bar">
+                <a href="/privacy" class="footer-legal-link" onclick="event.preventDefault(); app.navigatePlatform('privacy');">Privacy Policy</a>
+                <span class="footer-dot">&bull;</span>
+                <a href="/terms" class="footer-legal-link" onclick="event.preventDefault(); app.navigatePlatform('terms');">Terms &amp; Conditions</a>
+                <span class="footer-dot">&bull;</span>
+                <span class="footer-domain-tag">Domain: <span id="footer-custom-domain">codepulse.dev</span></span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Share & Export Modal Dialog -->
+    <div class="modal-overlay hidden" id="share-export-modal" onclick="app.handleModalOverlayClick(event)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                    <h3 class="modal-title">Share &amp; Export Audit Report</h3>
+                </div>
+                <button class="btn-close-modal" onclick="app.closeShareModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Section 1: Shareable Web Link -->
+                <div class="modal-section">
+                    <label class="modal-section-label">1. Shareable Web Report Link</label>
+                    <div class="share-link-box">
+                        <input type="text" id="share-link-input" class="share-link-field" readonly value="http://localhost:5000/api/report/demo?format=html">
+                        <button class="btn-copy-link" onclick="app.copyShareLink()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            Copy Link
+                        </button>
+                        <button class="btn-open-link" onclick="app.openShareLink()">Open</button>
+                    </div>
+                </div>
+
+                <!-- Section 2: Choose File Format -->
+                <div class="modal-section">
+                    <label class="modal-section-label">2. Select Export File Format</label>
+                    <div class="export-format-grid">
+                        <div class="format-card active" data-format="pdf" onclick="app.selectExportFormat('pdf')">
+                            <div class="format-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            </div>
+                            <div class="format-meta">
+                                <span class="format-name">PDF Document</span>
+                                <span class="format-ext">.pdf (Print Ready)</span>
+                            </div>
+                        </div>
+
+                        <div class="format-card" data-format="doc" onclick="app.selectExportFormat('doc')">
+                            <div class="format-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                            </div>
+                            <div class="format-meta">
+                                <span class="format-name">Word Document</span>
+                                <span class="format-ext">.doc (MS Word / Docs)</span>
+                            </div>
+                        </div>
+
+                        <div class="format-card" data-format="html" onclick="app.selectExportFormat('html')">
+                            <div class="format-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            </div>
+                            <div class="format-meta">
+                                <span class="format-name">HTML Web Page</span>
+                                <span class="format-ext">.html (Standalone)</span>
+                            </div>
+                        </div>
+
+                        <div class="format-card" data-format="json" onclick="app.selectExportFormat('json')">
+                            <div class="format-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            </div>
+                            <div class="format-meta">
+                                <span class="format-name">JSON Telemetry</span>
+                                <span class="format-ext">.json (Raw Data)</span>
+                            </div>
+                        </div>
+
+                        <div class="format-card" data-format="md" onclick="app.selectExportFormat('md')">
+                            <div class="format-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><polyline points="10 9 7 12 10 15"></polyline></svg>
+                            </div>
+                            <div class="format-meta">
+                                <span class="format-name">Markdown Text</span>
+                                <span class="format-ext">.md (GitHub / PRs)</span>
+                            </div>
+                        </div>
+
+                        <div class="format-card" data-format="zip" onclick="app.selectExportFormat('zip')">
+                            <div class="format-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                            </div>
+                            <div class="format-meta">
+                                <span class="format-name">Complete ZIP Package</span>
+                                <span class="format-ext">.zip (All Reports &amp; Code)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Save Details & Target Location -->
+                <div class="modal-section">
+                    <div class="save-location-info">
+                        <div class="info-item">
+                            <span class="info-label">File Name:</span>
+                            <span class="info-val font-mono" id="modal-filename-preview">CodePulse_Report_85570faf.pdf</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Save Location on PC:</span>
+                            <span class="info-val">Downloads folder (or prompt location in your browser)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="app.closeShareModal()">Cancel</button>
+                <button class="btn-share-native" id="btn-native-share" onclick="app.nativeShare()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+                    Share via...
+                </button>
+                <button class="btn-download-action" onclick="app.downloadSelectedFormat()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download File to PC
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real GitHub Connect Modal -->
+    <div class="modal-overlay hidden" id="github-connect-modal" onclick="app.handleModalOverlayClick(event)">
+        <div class="connect-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <h3 class="modal-title">Connect Real GitHub Account</h3>
+                </div>
+                <button class="btn-close-modal" onclick="app.closeGitHubConnectModal()">&times;</button>
+            </div>
+            <div class="connect-modal-body">
+                <p class="muted-note" style="margin-bottom: 12px;">
+                    Link your live GitHub profile to inspect repositories, preview file trees, and analyze commits.
+                </p>
+                <div id="gh-modal-alert" class="auth-alert-box auth-alert-error hidden"></div>
+                <div class="form-group">
+                    <label for="gh-modal-input" style="font-weight:600; font-size:0.85rem; color:#cbd5e1; margin-bottom:6px; display:block;">
+                        GitHub Personal Access Token (PAT) or Username
+                    </label>
+                    <input type="text" id="gh-modal-input" class="platform-input" placeholder="ghp_... or your GitHub username (e.g. torvalds)" style="font-family: monospace;">
+                </div>
+                <div class="connect-helper-note">
+                    <strong>Recommended:</strong> Provide a GitHub Personal Access Token (with <code>repo</code> and <code>read:user</code> scopes) from <a href="https://github.com/settings/tokens" target="_blank" style="color:#60a5fa; text-decoration:underline;">github.com/settings/tokens</a> to load both public and private repositories live.
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                    <button type="button" class="btn-cancel" onclick="app.closeGitHubConnectModal()">Cancel</button>
+                    <button type="button" class="btn-analyze" id="btn-submit-gh-connect" onclick="app.submitGitHubConnect()">Connect &amp; Load GitHub</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real Google Connect Modal -->
+    <div class="modal-overlay hidden" id="google-connect-modal" onclick="app.handleModalOverlayClick(event)">
+        <div class="connect-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 1.81-1.5 3.34-3.2 4.37v3.62h5.18c3.03-2.79 4.78-6.9 4.78-11.77 0-.8-.08-1.57-.23-2.32z" fill="#4285F4"/><path d="M12.18 22c4.32 0 7.95-1.43 10.6-3.88l-5.18-3.62c-1.43.96-3.26 1.53-5.42 1.53-4.17 0-7.7-2.81-8.96-6.6H-2.1v3.73C.54 18.4 5.94 22 12.18 22z" fill="#34A853"/><path d="M3.22 13.43a9.6 9.6 0 010-6.06V3.64H-2.1a15.98 15.98 0 000 14.32l5.32-4.53z" fill="#FBBC05"/><path d="M12.18 4.77c2.35 0 4.46.81 6.12 2.4l4.59-4.59C20.12.98 16.5 0 12.18 0 5.94 0 .54 3.6-2.1 8.84l5.32 3.73c1.26-3.79 4.79-6.8 8.96-6.8z" fill="#EA4335"/></svg>
+                    <h3 class="modal-title">Connect Google Identity</h3>
+                </div>
+                <button class="btn-close-modal" onclick="app.closeGoogleConnectModal()">&times;</button>
+            </div>
+            <div class="connect-modal-body">
+                <p class="muted-note" style="margin-bottom: 12px;">
+                    Link your Google account identity to sign in and synchronize with Supabase Cloud.
+                </p>
+                <div id="google-modal-alert" class="auth-alert-box auth-alert-error hidden"></div>
+                <div class="form-group">
+                    <label for="google-modal-email" style="font-weight:600; font-size:0.85rem; color:#cbd5e1; margin-bottom:6px; display:block;">
+                        Google Email Address
+                    </label>
+                    <input type="email" id="google-modal-email" class="platform-input" placeholder="developer@gmail.com">
+                </div>
+                <div class="form-group" style="margin-top:12px;">
+                    <label for="google-modal-name" style="font-weight:600; font-size:0.85rem; color:#cbd5e1; margin-bottom:6px; display:block;">
+                        Full Name (Optional)
+                    </label>
+                    <input type="text" id="google-modal-name" class="platform-input" placeholder="Developer Name">
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                    <button type="button" class="btn-cancel" onclick="app.closeGoogleConnectModal()">Cancel</button>
+                    <button type="button" class="btn-analyze" id="btn-submit-google-connect" onclick="app.submitGoogleConnect()">Connect Google</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Account Confirmation Modal -->
+    <div class="modal-overlay hidden" id="delete-account-modal" onclick="app.handleModalOverlayClick(event)">
+        <div class="connect-modal-card" style="border: 1px solid #fca5a5; max-width: 480px;">
+            <div class="modal-header" style="border-bottom: 1px solid #fee2e2; background: #fff5f5;">
+                <div class="modal-title-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <h3 class="modal-title" style="color: #dc2626;">Permanently Delete Account?</h3>
+                </div>
+                <button class="btn-close-modal" onclick="app.closeDeleteAccountModal()">&times;</button>
+            </div>
+            <div class="connect-modal-body">
+                <p class="muted-note" style="color: var(--text-secondary); margin-bottom: 14px; line-height: 1.5;">
+                    This will permanently delete your developer account, including linked <strong>GitHub</strong> and <strong>Google</strong> authentication identities, all repository audits, commit history, and settings.
+                </p>
+                <div class="danger-box-warning" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 14px 16px; font-size: 0.92rem; color: #b91c1c; margin-bottom: 16px;">
+                    <strong>Warning:</strong> This action is irreversible. All your data will be permanently purged from the database.
+                </div>
+                <div class="form-group">
+                    <label for="delete-confirm-input" style="font-weight:600; font-size:0.92rem; color:var(--text-primary); margin-bottom:6px; display:block;">
+                        Type <code style="color:#dc2626; background:#fee2e2; padding:2px 6px; border-radius:3px;">DELETE</code> to confirm:
+                    </label>
+                    <input type="text" id="delete-confirm-input" class="platform-input" placeholder="DELETE" autocomplete="off" oninput="app.validateDeleteInput()">
+                </div>
+                <div id="delete-modal-alert" class="auth-alert-box auth-alert-error hidden" style="margin-top: 12px;"></div>
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                    <button type="button" class="btn-cancel" onclick="app.closeDeleteAccountModal()">Cancel</button>
+                    <button type="button" class="btn-danger-confirm" id="btn-confirm-delete-account" disabled onclick="app.submitDeleteAccount()">Permanently Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- First-Time OAuth Initial Password Setup Modal -->
+    <div class="modal-overlay hidden" id="initial-password-modal" onclick="app.handleModalOverlayClick(event)">
+        <div class="connect-modal-card" style="max-width: 500px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--primary-blue);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <h3 class="modal-title" id="init-pwd-modal-title">Create Direct Sign-In Password</h3>
+                </div>
+                <button class="btn-close-modal" onclick="app.closeInitialPasswordModal()">&times;</button>
+            </div>
+            <div class="connect-modal-body">
+                <p class="muted-note" id="init-pwd-modal-desc" style="color: var(--text-secondary); margin-bottom: 14px; line-height: 1.5;">
+                    Welcome to CodePulse! You have authenticated via OAuth. Create a password now so you can also sign in directly using your email and password whenever needed.
+                </p>
+                <div id="init-pwd-alert" class="auth-alert-box auth-alert-error hidden"></div>
+                <form onsubmit="event.preventDefault(); app.submitInitialPassword();">
+                    <div class="form-group">
+                        <label for="init-pwd-input" style="font-weight:600; font-size:0.85rem; color:var(--text-primary); margin-bottom:6px; display:block;">
+                            Password (minimum 6 characters)
+                        </label>
+                        <input type="password" id="init-pwd-input" class="platform-input" placeholder="Enter secure password" minlength="6" required autocomplete="new-password">
+                    </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label for="init-pwd-confirm" style="font-weight:600; font-size:0.85rem; color:var(--text-primary); margin-bottom:6px; display:block;">
+                            Confirm Password
+                        </label>
+                        <input type="password" id="init-pwd-confirm" class="platform-input" placeholder="Re-enter password" minlength="6" required autocomplete="new-password">
+                    </div>
+                    <div class="connect-helper-note" style="margin-top: 14px;">
+                        <strong>Policy:</strong> You can create this password now, or skip and set it later in your Developer Profile.
+                    </div>
+                    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                        <button type="button" class="btn-cancel" onclick="app.closeInitialPasswordModal()">Skip for Now</button>
+                        <button type="submit" class="btn-analyze" id="btn-submit-init-pwd">Set Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal-overlay hidden" id="change-password-modal" onclick="app.handleModalOverlayClick(event)">
+        <div class="connect-modal-card" style="max-width: 500px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--primary-blue);"><path d="M21 2l-2 2m-1.5 1.5L4 19l-2 3 3-2 13.5-13.5z"></path><path d="M15 5l4 4"></path></svg>
+                    <h3 class="modal-title">Change Account Password</h3>
+                </div>
+                <button class="btn-close-modal" onclick="app.closeChangePasswordModal()">&times;</button>
+            </div>
+            <div class="connect-modal-body">
+                <p class="muted-note" style="color: var(--text-secondary); margin-bottom: 14px; line-height: 1.5;">
+                    Verify your current password and enter the 6-digit OTP code sent to your registered email. In compliance with security policy, passwords cannot be updated within 72 hours of the last change and cannot match your last 2 passwords.
+                </p>
+                <div id="chg-pwd-alert" class="auth-alert-box auth-alert-error hidden"></div>
+                <form onsubmit="event.preventDefault(); app.submitChangePassword();">
+                    <div class="form-group">
+                        <label for="chg-pwd-old" style="font-weight:600; font-size:0.94rem; color:var(--text-primary); margin-bottom:6px; display:block;">
+                            Current Password
+                        </label>
+                        <input type="password" id="chg-pwd-old" class="platform-input" placeholder="Enter current password" required autocomplete="current-password">
+                    </div>
+                    <div class="form-group" style="margin-top: 14px;">
+                        <label for="chg-pwd-otp" style="font-weight:600; font-size:0.94rem; color:var(--text-primary); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+                            <span>Email Verification OTP</span>
+                            <button type="button" class="btn-text-link" id="btn-send-chg-otp" onclick="app.sendChangePasswordOtp()" style="font-size:0.88rem; color:var(--primary-blue); font-weight:700; background:none; border:none; cursor:pointer;">Send Code</button>
+                        </label>
+                        <input type="text" id="chg-pwd-otp" class="platform-input" placeholder="Enter 6-digit code received via email" maxlength="6" required autocomplete="one-time-code" style="font-family: var(--font-mono); letter-spacing: 0.1em;">
+                    </div>
+                    <div class="form-group" style="margin-top: 14px;">
+                        <label for="chg-pwd-new" style="font-weight:600; font-size:0.94rem; color:var(--text-primary); margin-bottom:6px; display:block;">
+                            New Password (minimum 6 characters)
+                        </label>
+                        <input type="password" id="chg-pwd-new" class="platform-input" placeholder="Enter new password" minlength="6" required autocomplete="new-password">
+                    </div>
+                    <div class="form-group" style="margin-top: 14px;">
+                        <label for="chg-pwd-confirm" style="font-weight:600; font-size:0.94rem; color:var(--text-primary); margin-bottom:6px; display:block;">
+                            Reconfirm New Password
+                        </label>
+                        <input type="password" id="chg-pwd-confirm" class="platform-input" placeholder="Confirm new password" minlength="6" required autocomplete="new-password">
+                    </div>
+                    <div class="connect-helper-note" style="margin-top: 16px; font-size: 0.88rem;">
+                        <strong>Security Policy:</strong> 72-hour cooldown period enforced between updates. Email OTP required. New password cannot match either of your previous 2 passwords.
+                    </div>
+                    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                        <button type="button" class="btn-cancel" onclick="app.closeChangePasswordModal()">Cancel</button>
+                        <button type="submit" class="btn-analyze" id="btn-submit-chg-pwd">Update Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal-overlay hidden" id="forgot-password-modal" onclick="app.handleModalOverlayClick(event)">
+        <div class="connect-modal-card" style="max-width: 500px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--primary-blue);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <h3 class="modal-title">Reset Account Password</h3>
+                </div>
+                <button class="btn-close-modal" onclick="app.closeForgotPasswordModal()">&times;</button>
+            </div>
+            <div class="connect-modal-body">
+                <p class="muted-note" style="color: var(--text-secondary); margin-bottom: 14px; line-height: 1.5; font-size: 0.92rem;">
+                    Enter your registered email address to receive a 6-digit verification code. Enter the code and your new password to restore account access.
+                </p>
+                <div id="forgot-pwd-alert" class="auth-alert-box auth-alert-error hidden"></div>
+                <form onsubmit="event.preventDefault(); app.submitForgotPasswordVerifyReset();">
+                    <div class="form-group">
+                        <label for="forgot-pwd-email" style="font-weight:600; font-size:0.94rem; color:var(--text-primary); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+                            <span>Registered Email Address</span>
+                            <button type="button" class="btn-text-link" id="btn-forgot-send-otp" onclick="app.submitForgotPasswordSendOtp()" style="font-size:0.88rem; color:var(--primary-blue); font-weight:700; background:none; border:none; cursor:pointer;">Send Verification Code</button>
+                        </label>
+                        <input type="email" id="forgot-pwd-email" class="platform-input" placeholder="developer@codepulse.local" required autocomplete="email">
+                    </div>
+                    <div class="form-group" style="margin-top: 14px;">
+                        <label for="forgot-pwd-otp" style="font-weight:600; font-size:0.94rem; color:var(--text-primary); margin-bottom:6px; display:block;">
+                            6-Digit Verification Code (OTP)
+                        </label>
+                        <input type="text" id="forgot-pwd-otp" class="platform-input" placeholder="Enter 6-digit code received via email" maxlength="6" required autocomplete="one-time-code" style="font-family: var(--font-mono); letter-spacing: 0.1em;">
+                    </div>
+                    <div class="form-group" style="margin-top: 14px;">
+                        <label for="forgot-pwd-new" style="font-weight:600; font-size:0.94rem; color:var(--text-primary); margin-bottom:6px; display:block;">
+                            New Password (minimum 6 characters)
+                        </label>
+                        <input type="password" id="forgot-pwd-new" class="platform-input" placeholder="Enter new secure password" minlength="6" required autocomplete="new-password">
+                    </div>
+                    <div class="form-group" style="margin-top: 14px;">
+                        <label for="forgot-pwd-confirm" style="font-weight:600; font-size:0.94rem; color:var(--text-primary); margin-bottom:6px; display:block;">
+                            Confirm New Password
+                        </label>
+                        <input type="password" id="forgot-pwd-confirm" class="platform-input" placeholder="Re-enter new password" minlength="6" required autocomplete="new-password">
+                    </div>
+                    <div class="connect-helper-note" style="margin-top: 16px; font-size: 0.88rem;">
+                        <strong>Security Policy:</strong> Verification code expires in 10 minutes. New password cannot match either of your previous 2 passwords.
+                    </div>
+                    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                        <button type="button" class="btn-cancel" onclick="app.closeForgotPasswordModal()">Cancel</button>
+                        <button type="submit" class="btn-analyze" id="btn-submit-forgot-reset">Reset Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-wrapper"></div>
+
+    <script src="/static/js/app.js?v={{ asset_v }}"></script>
+</body>
+</html>
