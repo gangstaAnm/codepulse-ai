@@ -2,7 +2,6 @@
 .env
 .env.local
 .env.production
-.env.example
 
 # Python Bytecode & Virtual Environments
 __pycache__/
@@ -25,3 +24,6 @@ htmlcov/
 Thumbs.db
 .vscode/
 .idea/
+
+
+.env.example
